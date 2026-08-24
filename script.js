@@ -1,0 +1,12 @@
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+addEventListener("load",()=>setTimeout(()=>$("#loader")?.classList.add("hide"),500));
+const navbar=$("#navbar"), backTop=null, cursor=$(".cursor-glow");
+addEventListener("scroll",()=>{navbar.classList.toggle("scrolled",scrollY>20);let cur="";$$("main section[id]").forEach(s=>{if(scrollY>=s.offsetTop-180)cur=s.id});$$(".nav-links a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+cur))},{passive:true});
+const toggle=$("#menuToggle"),links=$("#navLinks");toggle.addEventListener("click",()=>links.classList.toggle("open"));$$(".nav-links a").forEach(a=>a.addEventListener("click",()=>links.classList.remove("open")));
+if(cursor)addEventListener("pointermove",e=>{cursor.style.left=e.clientX+"px";cursor.style.top=e.clientY+"px"},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target)}}),{threshold:.1});$$(".reveal").forEach(e=>io.observe(e));
+$$(".tilt-card").forEach(card=>{card.addEventListener("pointermove",e=>{if(innerWidth<900||matchMedia("(prefers-reduced-motion:reduce)").matches)return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(900px) rotateX(${y*-4}deg) rotateY(${x*4}deg) translateY(-3px)`});card.addEventListener("pointerleave",()=>card.style.transform="")});
+$$(".magnetic").forEach(btn=>{btn.addEventListener("pointermove",e=>{if(innerWidth<900)return;const r=btn.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)*.08,y=(e.clientY-r.top-r.height/2)*.08;btn.style.transform=`translate(${x}px,${y}px)`});btn.addEventListener("pointerleave",()=>btn.style.transform="")});
+
+const inquiryForm=$("#inquiryForm");
+if(inquiryForm){inquiryForm.addEventListener("submit",e=>{e.preventDefault();const name=$("#inqName").value.trim(),email=$("#inqEmail").value.trim(),subject=$("#inqSubject").value.trim(),message=$("#inqMessage").value.trim();const body=`Hello Harshit,\n\nName: ${name}\nEmail: ${email}\n\nInquiry:\n${message}\n\nSent from your portfolio website.`;const gmail=`https://mail.google.com/mail/?view=cm&fs=1&to=hy3530286@gmail.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;window.open(gmail,"_blank","noopener,noreferrer");$("#formStatus").textContent="Gmail compose opened in a new tab. Please review and send the message.";});}
